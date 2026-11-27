@@ -1,32 +1,121 @@
 @import "tailwindcss";
 
+@theme {
+  /* Superficies */
+  --color-background: #f3ece0;
+  --color-surface: #fbf7f0;
+  --color-surface-secondary: #e7dcc9;
+  --color-sidebar: #3a2a1e;
+
+  /* Bordes */
+  --color-border: #d9ccb6;
+
+  /* Texto */
+  --color-text-primary: #2a2118;
+  --color-text-secondary: #6b5b4c;
+  --color-text-accent: #e7dcc9;
+
+  /* Acciones */
+  --color-primary: #5e3f2a;
+
+  /* Estados */
+  --color-danger: #8e2a35;
+  --color-info: #2f4a6b;
+  --color-success: #3f5b45;
+  --color-warning: #b8862b;
+  --color-warning-text: #8a6410;
+
+  /* Lomos (decorativos o de clasificación, no sustituyen a los estados) */
+  --color-spine-leather: #7a5233;
+  --color-spine-ink-blue: #2f4a6b;
+  --color-spine-green: #3f5b45;
+  --color-spine-ochre: #b8862b;
+  --color-spine-graphite: #4a4540;
+  --color-spine-linen-dark: #b9a27f;
+
+  /* Tipografía */
+  --font-interface: "Manrope", sans-serif;
+  --font-technical: "IBM Plex Mono", monospace;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-VariableFont_wght.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 body {
   margin: 0 auto;
+  padding: 0;
   box-sizing: border-box;
-  background-color: var(--color-gray-200);
+  background-color: var(--color-background);
+  font-family: var(--font-interface);
+  font-size: 15px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.05;
+  font-size: clamp(36px, 4.2vw, 56px);
+}
+
+p {
+  line-height: 23px;
+}
+
+section h2 {
+  font-weight: 700;
+  font-size: 22px;
 }
 
 .zones-container {
   display: grid;
   grid-template-areas:
-    "sidebar header"
+    "sidebar main"
     "sidebar main";
-  grid-template-columns: 15vw 1fr;
-  grid-template-rows: 10vh auto;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-rows: 10vh minmax(0, 1fr);
+  min-height: 100vh;
 }
 
 @media (max-width: 639px) {
   .zones-container {
     display: grid;
     grid-template-areas:
-      "header"
+      "sidebar"
       "main";
     grid-template-columns: 1fr;
     grid-template-rows: 10vh auto;
   }
-}
-
-body {
-  box-sizing: border-box;
-  margin: 0 auto;
 }
