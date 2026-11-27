@@ -16,9 +16,9 @@ export function BookPreview({
   cover = "/src/assets/book-placeholder.png",
 }: BookPreviewProps) {
   return (
-    <article className="flex flex-row gap-4 justify-start items-center">
+    <article className="flex-row gap-4 justify-start flex items-center">
       <img
-        className="aspect-322/418 max-h-30 rounded-md shadow border border-gray-300"
+        className="max-h-30 rounded-r-xl shadow border border-gray-300 aspect-322/418"
         src={cover}
         alt={`portada del libro ${title}`}
       />

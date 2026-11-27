@@ -1,14 +1,12 @@
-import Header from "../sections/Header";
 import SideBar from "../sections/SideBar";
 import { Outlet } from "react-router-dom";
 
 export default function Home() {
   return (
     <>
-      <div className="zones-container min-w-full min-h-screen bg-gray-200 ">
-        <Header />
+      <div className="min-w-full min-h-screen zones-container">
         <SideBar />
-        <main className="[grid-area:main] m-4 flex flex-col gap-6 justify-start items-center">
+        <main className="flex-col m-4 gap-6 justify-start [grid-area:main] flex items-center">
           <Outlet />
         </main>
       </div>

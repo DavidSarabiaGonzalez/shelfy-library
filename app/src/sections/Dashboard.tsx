@@ -44,7 +44,7 @@ export default function DashBoard() {
   ];
   return (
     <>
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+      <section className="grid grid-cols-2 gap-4 w-full lg:grid-cols-4">
         <InfoCard
           text="Total de libros"
           quantity={String(stats.totalBooks)}
@@ -67,9 +67,9 @@ export default function DashBoard() {
         />
       </section>
 
-      <section className=" grid grid-cols-1 lg:grid-cols-5 justify-center items-center min-w-full h-auto gap-6">
-        <article className="border border-gray-300 aspect-auto w-full h-full box-border p-4 lg:col-span-3 rounded-md flex flex-col justify-between gap-4">
-          <div className="flex flex-row justify-between items-center">
+      <section className=" grid grid-cols-1 gap-6 justify-center min-w-full h-auto lg:grid-cols-5 items-center">
+        <article className="flex-col p-4 gap-4 border border-gray-300 w-full h-full rounded-md justify-between aspect-auto box-border lg:col-span-3 flex">
+          <div className="flex-row justify-between flex items-center">
             <h2 className="text-sm font-bold sm:text-base lg:text-lg md:text-3xl">
               Prestamos evolucion
             </h2>
@@ -77,7 +77,7 @@ export default function DashBoard() {
             <select
               name="graphic"
               id="graphic"
-              className="rounded-md border border-gray-300 px-2 py-1 "
+              className="px-2 py-1 rounded-md border border-gray-300 "
             >
               <option value="loans">Préstamos</option>
               <option value="books">Libros</option>
@@ -88,11 +88,11 @@ export default function DashBoard() {
           <ChartComponent data={loansData} />
         </article>
 
-        <article className="border border-gray-300 aspect-auto max-w-full h-full box-border p-4 rounded-md lg:col-span-2 flex flex-col justify-start items-start">
+        <article className="flex-col p-4 border border-gray-300 max-w-full h-full rounded-md justify-start aspect-auto box-border lg:col-span-2 flex items-start">
           <h2 className="text-sm font-bold sm:text-bqase lg:text-lg md:text-3xl">
             Popular
           </h2>
-          <div className="pt-2 flex flex-col gap-4">
+          <div className="flex-col pt-2 gap-4 flex">
             <BookPreview
               title="Aprendiento Git y GitHub"
               author={["Miguel Angel Duran"]}
@@ -110,14 +110,14 @@ export default function DashBoard() {
         </article>
       </section>
 
-      <section className=" grid lg:grid-cols-5 grid-cols-1 justify-center items-center max-w-full gap-6">
-        <article className="border border-gray-300 aspect-auto w-full h-full box-border p-4  col-span-3 rounded-md">
+      <section className=" grid grid-cols-1 gap-6 justify-center max-w-full lg:grid-cols-5 items-center">
+        <article className="col-span-3 p-4 border border-gray-300 w-full h-full rounded-md aspect-auto box-border">
           <h2 className="text-sm font-bold sm:text-base lg:text-lg md:text-3xl">
             Actividad reciente
           </h2>
         </article>
 
-        <article className="border border-gray-300 aspect-auto w-full h-full box-border p-4 rounded-md col-span-2">
+        <article className="col-span-2 p-4 border border-gray-300 w-full h-full rounded-md aspect-auto box-border">
           <h2 className="text-sm font-bold sm:text-base lg:text-lg md:text-3xl">
             Préstamos populares
           </h2>

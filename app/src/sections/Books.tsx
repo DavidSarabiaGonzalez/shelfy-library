@@ -28,8 +28,8 @@ export default function Books() {
 
   return (
     <>
-      <section className="flex flex-col gap-4 justify-center items-center w-full">
-        <header className="flex flex-row gap-2">
+      <section className="flex-col gap-4 justify-center w-full flex items-center">
+        <header className="flex-row gap-2 flex">
           <SearchBar placeholder="Introduce un libro..." button={true} />
         </header>
 
