@@ -62,7 +62,7 @@ export function OpenBookIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function LoanIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg fill="none" {...props} viewBox="0 0 24 24">
+    <svg fill="none" {...props} height={15} width={15} viewBox="0 0 24 24">
       <g
         id="SVGRepo_iconCarrier"
         stroke="currentColor"
@@ -72,8 +72,7 @@ export function LoanIcon(props: React.SVGProps<SVGSVGElement>) {
       >
         {" "}
         <path d="M6 22h12a2 2 0 0 0 2-2V9.828a2 2 0 0 0-.586-1.414l-5.828-5.828A2 2 0 0 0 12.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2" />{" "}
-        <path d="M13 2.5V9h6" /> <path d="M8 17h7" /> <path d="M8 13h7" />{" "}
-        <path d="M8 9h1" />{" "}
+        <path d="M13 2.5V9h6M8 17h7m-7-4h7" /> <path d="M8 9h1" />{" "}
       </g>
     </svg>
   );
@@ -81,7 +80,7 @@ export function LoanIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function UsersIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg fill="none" {...props} viewBox="0 0 24 24">
+    <svg fill="none" {...props} height={15} width={15} viewBox="0 0 24 24">
       <g id="SVGRepo_iconCarrier">
         {" "}
         <g fill="currentColor" clipPath="url(#clip0_1251_98416)">
@@ -108,7 +107,7 @@ export function UsersIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function UserIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
-    <svg fill="none" {...props} viewBox="0 0 24 24">
+    <svg fill="none" {...props} height={15} width={15} viewBox="0 0 24 24">
       <g id="SVGRepo_bgCarrier" fill="currentColor" strokeWidth="0">
         {" "}
         <path
