@@ -4,9 +4,9 @@ import { Outlet } from "react-router-dom";
 export default function Home() {
   return (
     <>
-      <div className="min-w-full min-h-screen zones-container">
+      <div className="min-h-screen zones-container">
         <SideBar />
-        <main className="flex-col m-4 gap-6 justify-start [grid-area:main] flex items-center">
+        <main className="flex flex-col gap-6 justify-start [grid-area:main]  items-center  p-4 min-w-0">
           <Outlet />
         </main>
       </div>

@@ -20,12 +20,10 @@ export const NavigationLink = ({ to, icon, text }: NavigationLinkProps) => {
         hover:scale-105 hover:transition`
       }
     >
-      <div className="flex flex-col items-center justify-center gap-3 md:justify-start w-full h-full shrink-0 md:flex-row">
+      <div className="flex flex-col items-center justify-center gap-1 md:gap-3 md:justify-start w-full h-full shrink-0 md:flex-row">
         <picture className="shrink-0">{icon}</picture>
 
-        <h2 className="text-xs sm:hidden font-semibold md:block lg:text-lg">
-          {text}
-        </h2>
+        <h2 className="text-xs  font-semibold md:block lg:text-lg">{text}</h2>
       </div>
     </NavLink>
   );

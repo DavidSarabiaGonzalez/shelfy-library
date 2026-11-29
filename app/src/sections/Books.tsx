@@ -33,8 +33,8 @@ export default function Books() {
           <SearchBar placeholder="Introduce un libro..." button={true} />
         </header>
 
-        <main>
-          <table className="border-2 border-gray-300 text-left rounded-lg">
+        <div className="w-full min-w-0 overflow-x-auto">
+          <table className="w-full min-w-250 border-2 border-gray-300 text-left rounded-lg">
             <thead className="text-left bg-gray-300/80 font-bold">
               <tr className="border text-left">
                 <th className="px-4 py-2">Cover</th>
@@ -76,7 +76,7 @@ export default function Books() {
               })}
             </tbody>
           </table>
-        </main>
+        </div>
       </section>
     </>
   );

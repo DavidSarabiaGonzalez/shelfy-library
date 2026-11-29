@@ -101,19 +101,19 @@ section h2 {
 
 .zones-container {
   display: grid;
-  grid-template-areas: "sidebar main";
-  grid-template-columns: 20vw 1fr;
+  grid-template-areas:
+    "main"
+    "sidebar";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   min-height: 100vh;
-  min-width: 100vw;
+  width: 100%;
 }
 
-@media (max-width: 639px) {
+@media (min-width: 768px) {
   .zones-container {
-    display: grid;
-    grid-template-areas:
-      "main"
-      "sidebar";
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 10vh;
+    grid-template-areas: "sidebar main";
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: 1fr;
   }
 }
