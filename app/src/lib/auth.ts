@@ -24,10 +24,21 @@ export async function signInWithEmail(email: string, password: string) {
   return { data, error };
 }
 
-export async function signUpWithEmail(email: string, password: string) {
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+  name: string,
+  surname?: string,
+) {
   const { data, error } = await supabase.auth.signUp({
-    email: email,
-    password: password,
+    email,
+    password,
+    options: {
+      data: {
+        name: name.trim(),
+        surname: surname?.trim() || null,
+      },
+    },
   });
 
   return { data, error };
