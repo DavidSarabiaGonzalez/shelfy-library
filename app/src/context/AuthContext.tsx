@@ -16,8 +16,13 @@ export interface UserProfile {
   customer_id: string | null;
   name: string | null;
   surname: string | null;
+  phone: string | null;
+  bio: string | null;
+  avatar_url: string | null;
   role: UserRole;
+  is_active: boolean;
   created_at: string;
+  updated_at: string;
 }
 
 interface AuthContextType {
@@ -39,7 +44,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const fetchProfile = async (userId: string) => {
     const { data, error } = await supabase
       .from("profiles")
-      .select("id, customer_id, name, surname, role, created_at")
+      .select(
+        "id, customer_id, name, surname, phone, bio, avatar_url, role, is_active, created_at, updated_at",
+      )
       .eq("id", userId)
       .single();
 
