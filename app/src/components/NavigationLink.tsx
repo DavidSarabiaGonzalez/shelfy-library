@@ -12,19 +12,29 @@ export const NavigationLink = ({ to, icon, text }: NavigationLinkProps) => {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `${isActive ? "text-text-primary bg-background" : "text-text-accent"}
-        flex items-end justify-center lg:justify-start flex-col md:items-center 
-        p-2 md:gap-2 lg:px-4 lg:py-3
-        rounded-t-md md:rounded-l-md md:rounded-t-none
-        lg:ml-2 aspect-square md:aspect-auto w-full h-full  md:h-7
-        hover:scale-105 hover:transition`
+        `
+          flex flex-col items-center justify-center
+          gap-1 min-w-0 w-full h-full
+          rounded-t-lg p-1
+          transition-colors
+
+          md:flex-row md:justify-start
+          md:gap-3 md:h-auto md:px-3 md:py-3
+          md:rounded-l-lg md:rounded-r-none
+
+          ${
+            isActive
+              ? "text-text-primary bg-background"
+              : "text-text-accent hover:bg-background/50"
+          }
+        `
       }
     >
-      <div className="flex flex-col items-center justify-center gap-1 md:gap-3 md:justify-start w-full h-full shrink-0 md:flex-row">
-        <picture className="shrink-0">{icon}</picture>
+      <span className="shrink-0 flex items-center justify-center">{icon}</span>
 
-        <h2 className="text-xs  font-semibold md:block lg:text-lg">{text}</h2>
-      </div>
+      <span className="truncate text-[10px] font-semibold md:text-sm">
+        {text}
+      </span>
     </NavLink>
   );
 };
