@@ -27,13 +27,12 @@ export default function SideBar() {
         md:flex-col
         md:border-t-0
         md:pl-4 md:py-8
-        md:gap-2
         md:overflow-hidden
       "
       >
-        <LogoShelfy className="hidden md:flex self-start "></LogoShelfy>
+        <LogoShelfy className="hidden md:flex self-start mb-8 pl-4" />
 
-        <nav className="flex flex-row md:flex-col w-full h-full max-h-full gap-3">
+        <nav className="flex flex-row md:flex-col w-full h-full max-h-full gap-1">
           <NavigationLink
             to="/"
             icon={<HomeIcon className="size-5" />}

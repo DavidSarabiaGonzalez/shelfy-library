@@ -11,7 +11,7 @@ function LogoShelfy({
       {...props}
     >
       <BookIcon className="shrink-0 w-7 h-7" />
-      <h2 className="font-extrabold text-lg md:text-[26px] ">Shelfy</h2>
+      <h2 className="font-extrabold text-[26px] ">Shelfy</h2>
     </header>
   );
 }
