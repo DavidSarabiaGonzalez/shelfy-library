@@ -77,7 +77,14 @@ export function Login() {
             </section>
           </div>
 
-          <BookShelf />
+          <BookShelf
+            className="max-h-52.5 mt-auto max-w-full items-end md:justify-center"
+            quantity={25}
+            minHeight={100}
+            maxHeight={180}
+            minWidth={16}
+            maxWidth={30}
+          />
         </section>
 
         <section className=" flex-column justify-center md:h-screen items-center flex py-7 px-4 w-full md:py-25 md:px-16">
@@ -134,7 +141,7 @@ export function Login() {
 
               <p className="mb-4 text-danger">{error ?? ""}</p>
 
-              <PrimaryButton type="submit">
+              <PrimaryButton type="submit" className="w-full">
                 Acceder a la biblioteca
               </PrimaryButton>
             </form>

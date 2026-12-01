@@ -88,15 +88,29 @@ h1 {
   font-size: 36px;
   line-height: 1.05;
   font-size: clamp(36px, 4.2vw, 56px);
+  color: var(--color-text-primary);
 }
 
 p {
   line-height: 23px;
+  color: var(--color-text-secondary);
 }
 
 section h2 {
   font-weight: 700;
   font-size: 22px;
+}
+
+th {
+  padding-inline: 12px;
+  padding-top: 12px;
+  padding-bottom: 8px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+td:not(:first-child) {
+  padding: 12px;
 }
 
 .zones-container {
@@ -107,7 +121,7 @@ section h2 {
     "sidebar";
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 64px 1fr auto;
-  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
 }
 

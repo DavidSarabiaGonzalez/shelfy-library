@@ -4,11 +4,15 @@ interface PrimaryButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   children: React.ReactNode;
 }
 
-function PrimaryButton({ children, ...props }: PrimaryButtonProps) {
+function PrimaryButton({
+  children,
+  className = "",
+  ...props
+}: PrimaryButtonProps) {
   return (
     <button
       {...props}
-      className="p-3 bg-primary rounded-md w-full text-white font-bold cursor-pointer"
+      className={`p3  bg-primary rounded-md text-white font-bold cursor-pointer text-nowrap ${className}`}
     >
       {children}
     </button>
