@@ -3,12 +3,14 @@ import BookShelf from "../components/BookShelf";
 import PrimaryButton from "../components/PrimaryButton";
 import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
-import type { LoanOverviewRow } from "../types/loan";
-import { getLoansOverview } from "../lib/loans";
+import type { LoanOverview } from "../types/loan";
+import { getLoansOverview, getMostBorrowedBooksMonth } from "../lib/loans";
+import type { MostBorrowedBook } from "../types/book";
 
 export default function DashBoard() {
   const { profile } = useAuth();
-  const [loans, setLoans] = useState<LoanOverviewRow[] | null>([]);
+  const [loans, setLoans] = useState<LoanOverview[] | null>([]);
+  const [maxLoans, setMaxLoans] = useState<MostBorrowedBook[] | null>([]);
 
   const filters = [
     { name: "Todos", to: "/loans" },
@@ -25,10 +27,16 @@ export default function DashBoard() {
       }
     }
 
+    async function loadMaxLoans() {
+      const { rows } = await getMostBorrowedBooksMonth();
+      setMaxLoans(rows);
+    }
+
     loadLoans();
+    loadMaxLoans();
   }, []);
 
-  function getStatusColor(status: LoanOverviewRow["effective_status"]) {
+  function getStatusColor(status: LoanOverview["effective_status"]) {
     switch (status) {
       case "ACTIVE":
         return "text-success";
@@ -42,6 +50,25 @@ export default function DashBoard() {
         return "text-spine-linen-dark";
       default:
         return "text-transparent";
+    }
+  }
+
+  function getLoanState(days_remaining: LoanOverview["days_remaining"]) {
+    if (days_remaining == null) {
+      return;
+    }
+
+    switch (true) {
+      case days_remaining == null:
+        return "Devuelto";
+      case days_remaining === 0:
+        return "Acaba hoy el plazo de entrega";
+      case days_remaining < 0:
+        return `Vencido hace ${Math.abs(days_remaining)} días`;
+      case days_remaining < 3:
+        return `El prestamo acaba en ${days_remaining} días`;
+      default:
+        return "Activo";
     }
   }
 
@@ -94,7 +121,7 @@ export default function DashBoard() {
           </p>
         </div>
 
-        <section className="grid grid-cols-2 grid-rows-2 mt-6 gap-8">
+        <section className="grid grid-cols-2 grid-rows-2 mt-6 gap-8 lg:grid-cols-4">
           <article className="border-l-8 border-spine-leather pl-4">
             <h4 className="font-extrabold text-5xl ">12.480</h4>
             <p>Ejemplares en catálogo</p>
@@ -116,7 +143,7 @@ export default function DashBoard() {
           </article>
         </section>
 
-        <section className="mt-10">
+        <section className="mt-10 ">
           <div className="flex justify-between items-center ">
             <h2 className="font-extrabold">Préstamos recientes</h2>
             <a href="/loans" className="underline text-primary font-bold">
@@ -142,66 +169,81 @@ export default function DashBoard() {
               </NavLink>
             ))}
           </nav>
+          <article className="overflow-x-scroll">
+            <table className="mt-4 border-t-3 border-t-primary  w-full ">
+              <thead className="text-left">
+                <tr>
+                  <th>Libro</th>
+                  <th>Signatura</th>
+                  <th>Usuario</th>
+                  <th>Vence</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
 
-          <table className="mt-4 border-t-3 border-t-primary overflow-x-scroll w-full">
-            <thead className="text-left">
-              <tr>
-                <th>Libro</th>
-                <th>Signatura</th>
-                <th>Usuario</th>
-                <th>Vence</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
+              <tbody>
+                {loans?.map((loan) => {
+                  const loanState = getLoanState(loan.days_remaining);
 
-            <tbody>
-              {loans?.map((loan) => {
-                const dias =
-                  loan.days_remaining < 0
-                    ? `Vencido hace ${Math.abs(loan.days_remaining)} días`
-                    : loan.days_remaining;
+                  const date = new Date(loan.due_date);
 
-                const date = new Date(loan.due_date);
+                  const formattedDate = date.toLocaleDateString("es-ES", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                  });
 
-                const formattedDate = date.toLocaleDateString("es-ES", {
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
-                });
+                  const color = getStatusColor(loan.effective_status);
 
-                const color = getStatusColor(loan.effective_status);
+                  return (
+                    <tr key={loan.loan_id} className="border-b border-b-border">
+                      <td className="py-3 pr-3 align-middle overflow-y-hidden">
+                        <div className="flex items-center gap-2">
+                          <i
+                            className={`w-2 h-18 shrink-0 rounded-xs ${getBorderColor()}`}
+                          />
 
-                return (
-                  <tr key={loan.loan_id} className="border-b border-b-border">
-                    <td className="py-3 pr-3 align-middle overflow-y-hidden">
-                      <div className="flex items-center gap-2">
-                        <i
-                          className={`w-2 h-18 shrink-0 rounded-xs ${getBorderColor()}`}
-                        />
-
-                        <div className="flex flex-col">
-                          <span className="font-bold">{loan.book_title}</span>
-                          <span className="text-[13px] font-semibold text-text-secondary">
-                            {loan.authors}
-                          </span>
+                          <div className="flex flex-col">
+                            <span className="font-bold">{loan.book_title}</span>
+                            <span className="text-[13px] font-semibold text-text-secondary">
+                              {loan.authors}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </td>
+                      </td>
 
-                    <td>
-                      <p className="border-2 border-primary text-center rounded-sm">
-                        {loan.signature?.split(" ")[1]}
-                      </p>
-                    </td>
+                      <td>
+                        <p className="border-2 border-primary text-center rounded-sm">
+                          {loan.signature}
+                        </p>
+                      </td>
 
-                    <td>{loan.customer_name}</td>
-                    <td>{formattedDate}</td>
-                    <td className={`${color} font-extrabold`}>{dias}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      <td>{loan.customer_name}</td>
+                      <td>{formattedDate}</td>
+                      <td className={`${color} font-extrabold`}>{loanState}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section className="w-full h-100 mt-12">
+          <h2>Más prestados este mes</h2>
+          <section>
+            {maxLoans?.map((loan, indice) => {
+              return (
+                <article className={`h-7 w-full mt-4`} key={indice}>
+                  <p className="font-bold text-text-primary">{loan.title}</p>
+                  <div className="h-full w-full flex flex-row items-center gap-3">
+                    <div className={`h-full w-full  ${getBorderColor()}`}></div>
+                    <p>{loan.total_loans}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
         </section>
       </main>
     </>

@@ -1,10 +1,18 @@
-export interface LoanOverviewRow {
+export type LoanEffectiveStatus =
+  | "ACTIVE"
+  | "RETURNED"
+  | "LATE"
+  | "LOST"
+  | "RESERVED";
+export type CopyStatus = "AVAILABLE" | "BORROWED" | "LOST" | "DAMAGED";
+
+export interface LoanOverview {
   loan_id: string;
   book_id: string;
   book_title: string;
   isbn: string;
   cover_url: string | null;
-  authors: string;
+  authors: string | null;
   copy_id: string;
   barcode: string | null;
   signature: string | null;
@@ -14,7 +22,8 @@ export interface LoanOverviewRow {
   loan_date: string;
   due_date: string;
   return_date: string | null;
-  days_remaining: number;
-  effective_status: "ACTIVE" | "RETURNED" | "LATE" | "LOST" | "RESERVED";
-  copy_status: "AVAILABLE" | "BORROWED" | "LOST" | "DAMAGED";
+  days_remaining: number | null;
+  effective_status: LoanEffectiveStatus;
+  copy_status: CopyStatus;
 }
+

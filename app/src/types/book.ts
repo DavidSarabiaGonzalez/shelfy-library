@@ -10,3 +10,11 @@ export default interface Book {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface MostBorrowedBook {
+  book_id: string;
+  title: string;
+  cover_url: string | null;
+  total_copies: number;
+  total_loans: number;
+}

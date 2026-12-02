@@ -107,6 +107,7 @@ th {
   padding-bottom: 8px;
   font-weight: 500;
   color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 
 td:not(:first-child) {
