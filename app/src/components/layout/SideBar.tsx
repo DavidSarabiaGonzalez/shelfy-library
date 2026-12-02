@@ -4,11 +4,11 @@ import {
   LoanIcon,
   UsersIcon,
   UserIcon,
-} from "../assets/icons/Icons.tsx";
-import Avatar from "../components/Avatar.tsx";
-import LogoShelfy from "../components/LogoShelfy.tsx";
+} from "../../assets/icons/Icons.tsx";
+import Avatar from "../ui/Avatar.tsx";
+import LogoShelfy from "../ui/LogoShelfy.tsx";
 
-import { NavigationLink } from "../components/NavigationLink";
+import { NavigationLink } from "../NavigationLink.tsx";
 
 export default function SideBar() {
   return (

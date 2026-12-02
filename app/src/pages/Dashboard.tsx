@@ -1,11 +1,13 @@
 import { NavLink } from "react-router-dom";
 import BookShelf from "../components/BookShelf";
-import PrimaryButton from "../components/PrimaryButton";
+import PrimaryButton from "../components/ui/PrimaryButton";
 import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
 import type { LoanOverview } from "../types/loan";
-import { getLoansOverview, getMostBorrowedBooksMonth } from "../lib/loans";
+import { getLoansOverview, getMostBorrowedBooksMonth } from "../services/loansService";
 import type { MostBorrowedBook } from "../types/book";
+import { getBorderColor, getStatusColor } from "../lib/colors";
+import LoanStatBar from "../components/LoanStatBar";
 
 export default function DashBoard() {
   const { profile } = useAuth();
@@ -36,23 +38,6 @@ export default function DashBoard() {
     loadMaxLoans();
   }, []);
 
-  function getStatusColor(status: LoanOverview["effective_status"]) {
-    switch (status) {
-      case "ACTIVE":
-        return "text-success";
-      case "LATE":
-        return "text-danger";
-      case "LOST":
-        return "text-gray-500";
-      case "RESERVED":
-        return "text-spine-blue";
-      case "RETURNED":
-        return "text-spine-linen-dark";
-      default:
-        return "text-transparent";
-    }
-  }
-
   function getLoanState(days_remaining: LoanOverview["days_remaining"]) {
     if (days_remaining == null) {
       return;
@@ -70,19 +55,6 @@ export default function DashBoard() {
       default:
         return "Activo";
     }
-  }
-
-  function getBorderColor() {
-    const colors = [
-      "bg-spine-leather",
-      "bg-spine-ink-blue",
-      "bg-spine-green",
-      "bg-spine-ochre",
-      "bg-spine-graphite",
-      "bg-spine-linen-dark",
-    ];
-
-    return colors[Math.floor(Math.random() * colors.length)];
   }
 
   return (
@@ -229,18 +201,16 @@ export default function DashBoard() {
           </article>
         </section>
 
-        <section className="w-full h-100 mt-12">
+        <section className="w-full mt-12">
           <h2>Más prestados este mes</h2>
           <section>
             {maxLoans?.map((loan, indice) => {
               return (
-                <article className={`h-7 w-full mt-4`} key={indice}>
-                  <p className="font-bold text-text-primary">{loan.title}</p>
-                  <div className="h-full w-full flex flex-row items-center gap-3">
-                    <div className={`h-full w-full  ${getBorderColor()}`}></div>
-                    <p>{loan.total_loans}</p>
-                  </div>
-                </article>
+                <LoanStatBar
+                  key={indice}
+                  loan={loan}
+                  maxLoans={maxLoans[0].total_loans}
+                />
               );
             })}
           </section>

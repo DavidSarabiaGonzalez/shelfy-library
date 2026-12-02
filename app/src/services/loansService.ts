@@ -1,6 +1,6 @@
 import type { LoanOverview } from "../types/loan";
 import type { MostBorrowedBook } from "../types/book";
-import { supabase } from "./supabase";
+import { supabase } from "../lib/supabase";
 
 export async function getLoansOverview(quantity: number = 5) {
   const { data, error } = await supabase

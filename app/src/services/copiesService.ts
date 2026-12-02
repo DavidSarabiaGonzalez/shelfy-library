@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { supabase } from "../lib/supabase";
 
 export default async function getAllCopies() {
   const { data, error } = await supabase.from("copies").select("*");

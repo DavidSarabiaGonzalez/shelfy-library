@@ -1,5 +1,5 @@
 import type React from "react";
-import { BookIcon } from "../assets/icons/Icons";
+import { BookIcon } from "../../assets/icons/Icons";
 
 function LogoShelfy({
   className = "",

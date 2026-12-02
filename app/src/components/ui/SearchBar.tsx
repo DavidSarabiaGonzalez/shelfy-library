@@ -1,4 +1,4 @@
-import { LoupeIcon } from "../assets/icons/Icons";
+import { LoupeIcon } from "../../assets/icons/Icons";
 
 interface searchBarProps {
   placeholder?: string;

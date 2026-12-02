@@ -1,6 +1,6 @@
 import { BellIcon } from "../assets/icons/Icons";
 import { useLocation } from "react-router-dom";
-import SearchBar from "../components/SearchBar";
+import SearchBar from "../components/ui/SearchBar";
 
 export default function Header() {
   const location = useLocation();

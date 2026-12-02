@@ -1,16 +1,6 @@
 import { useMemo } from "react";
 import Book from "./Book";
-
-const colors = [
-  "bg-spine-leather",
-  "bg-spine-ink-blue",
-  "bg-spine-green",
-  "bg-spine-ochre",
-  "bg-spine-graphite",
-  "bg-spine-linen-dark",
-];
-
-// const bookWidths = [12, 14, 16, 18, 20, 24, 28];
+import { getBorderColor } from "../lib/colors";
 
 interface BookShelfProps extends React.HTMLAttributes<HTMLElement> {
   quantity: number;
@@ -31,7 +21,7 @@ function generateRandomBooks(
     id: index,
     width: Math.floor(Math.random() * (maxWidth - minWidth + 1)) + minWidth,
     height: Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight,
-    color: colors[Math.floor(Math.random() * colors.length)],
+    color: getBorderColor(),
   }));
 }
 

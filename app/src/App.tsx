@@ -1,15 +1,15 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Home from "./pages/Home";
-import { Login } from "./pages/Login";
-import { ProtectedRoute } from "./components/ProtectedRoute";
-import { GuestRoute } from "./components/GuestRoute";
+import { ProtectedRoute } from "./routes/ProtectedRoute";
+import { GuestRoute } from "./routes/GuestRoute";
 
-import DashBoard from "./sections/Dashboard";
-import Books from "./sections/Books";
-import Loans from "./sections/Loans";
-import Authors from "./sections/Authors";
-import Users from "./sections/Users";
+import DashBoard from "./pages/Dashboard";
+import Books from "./pages/Books";
+import Loans from "./pages/Loans";
+import Authors from "./pages/Authors";
+import Users from "./pages/Users";
 import { AuthProvider } from "./context/AuthContext";
+import Home from "./components/layout/Home";
+import { Login } from "./components/layout/Login";
 
 function App() {
   return (

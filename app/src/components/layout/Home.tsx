@@ -1,6 +1,6 @@
-import SideBar from "../sections/SideBar";
 import { Outlet } from "react-router-dom";
-import TopBar from "../sections/TopBar";
+import TopBar from "./TopBar";
+import SideBar from "./SideBar";
 
 export default function Home() {
   return (

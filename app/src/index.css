@@ -33,6 +33,13 @@
   --color-spine-graphite: #4a4540;
   --color-spine-linen-dark: #b9a27f;
 
+  --color-spine-leather-dark: #5e412a;
+  --color-spine-ink-blue-dark: #243951;
+  --color-spine-green-dark: #304536;
+  --color-spine-ochre-dark: #89651f;
+  --color-spine-graphite-dark: #38342f;
+  --color-spine-linen-dark-dark: #918064;
+
   /* Tipografía */
   --font-interface: "Manrope", sans-serif;
   --font-technical: "IBM Plex Mono", monospace;
@@ -121,7 +128,7 @@ td:not(:first-child) {
     "main"
     "sidebar";
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 64px 1fr auto;
+  grid-template-rows: 64px 1fr 64px;
   min-height: 100dvh;
   width: 100%;
 }

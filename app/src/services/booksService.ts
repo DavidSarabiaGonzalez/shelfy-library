@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { supabase } from "../lib/supabase";
 
 export async function countAllBooks() {
   const { count, error } = await supabase

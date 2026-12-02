@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { type Session } from "@supabase/supabase-js";
-import { supabase } from "../lib/supabase";
 import { useNavigate } from "react-router-dom";
-import PrimaryButton from "../components/PrimaryButton.tsx";
-import { signInWithEmail } from "../lib/auth.ts";
-import LogoShelfy from "../components/LogoShelfy.tsx";
-import BookShelf from "../components/BookShelf.tsx";
+import { supabase } from "../../lib/supabase";
+import { signInWithEmail } from "../../services/authService";
+import LogoShelfy from "../ui/LogoShelfy";
+import BookShelf from "../BookShelf";
+import PrimaryButton from "../ui/PrimaryButton";
 
 function isValidEmail(email: string): boolean {
   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,7 +25,7 @@ export function Login() {
     };
 
     getSession();
-  }, []);
+  }, [session]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
