@@ -1,18 +1,12 @@
-import { NavLink } from "react-router-dom";
 import BookShelf from "../components/BookShelf";
 import PrimaryButton from "../components/ui/PrimaryButton";
 import { useAuth } from "../context/AuthContext";
-import { useEffect, useState } from "react";
-import type { LoanOverview } from "../types/loan";
-import { getLoansOverview, getMostBorrowedBooksMonth } from "../services/loansService";
-import type { MostBorrowedBook } from "../types/book";
-import { getBorderColor, getStatusColor } from "../lib/colors";
-import LoanStatBar from "../components/LoanStatBar";
+import LoanTable from "../components/dashboard/LoanTable";
+import FiltersNav from "../components/ui/FiltersNav";
+import LoanStats from "../components/loans/LoanStats";
 
 export default function DashBoard() {
   const { profile } = useAuth();
-  const [loans, setLoans] = useState<LoanOverview[] | null>([]);
-  const [maxLoans, setMaxLoans] = useState<MostBorrowedBook[] | null>([]);
 
   const filters = [
     { name: "Todos", to: "/loans" },
@@ -20,42 +14,6 @@ export default function DashBoard() {
     { name: "Vencidos", to: "/loans/overdue" },
     { name: "Devueltos", to: "/loans/returned" },
   ];
-
-  useEffect(() => {
-    async function loadLoans() {
-      const { rows, error } = await getLoansOverview();
-      if (!error) {
-        setLoans(rows);
-      }
-    }
-
-    async function loadMaxLoans() {
-      const { rows } = await getMostBorrowedBooksMonth();
-      setMaxLoans(rows);
-    }
-
-    loadLoans();
-    loadMaxLoans();
-  }, []);
-
-  function getLoanState(days_remaining: LoanOverview["days_remaining"]) {
-    if (days_remaining == null) {
-      return;
-    }
-
-    switch (true) {
-      case days_remaining == null:
-        return "Devuelto";
-      case days_remaining === 0:
-        return "Acaba hoy el plazo de entrega";
-      case days_remaining < 0:
-        return `Vencido hace ${Math.abs(days_remaining)} días`;
-      case days_remaining < 3:
-        return `El prestamo acaba en ${days_remaining} días`;
-      default:
-        return "Activo";
-    }
-  }
 
   return (
     <>
@@ -93,7 +51,7 @@ export default function DashBoard() {
           </p>
         </div>
 
-        <section className="grid grid-cols-2 grid-rows-2 mt-6 gap-8 lg:grid-cols-4">
+        <section className="grid grid-cols-2 grid-rows-2 mt-6 gap-8 lg:grid-cols-4 lg:grid-rows-1">
           <article className="border-l-8 border-spine-leather pl-4">
             <h4 className="font-extrabold text-5xl ">12.480</h4>
             <p>Ejemplares en catálogo</p>
@@ -115,104 +73,22 @@ export default function DashBoard() {
           </article>
         </section>
 
-        <section className="mt-10 ">
-          <div className="flex justify-between items-center ">
-            <h2 className="font-extrabold">Préstamos recientes</h2>
-            <a href="/loans" className="underline text-primary font-bold">
-              Ver todos los prestamos
-            </a>
-          </div>
+        <section className="mt-10 lg:flex items-start gap-12 w-full">
+          <section className="lg:max-w-2/3 w-full">
+            <div className="flex justify-between items-center ">
+              <h2 className="font-extrabold">Préstamos recientes</h2>
+              <a href="/loans" className="underline text-primary font-bold">
+                Ver todos los prestamos
+              </a>
+            </div>
 
-          <nav className="flex h-11 gap-6 mt-4 items-center border-b border-b-border">
-            {filters.map((filter) => (
-              <NavLink
-                key={filter.to}
-                to={filter.to}
-                end
-                className={({ isActive }) =>
-                  `h-full flex items-center border-b-2 transition-colors ${
-                    isActive
-                      ? "border-primary text-primary font-bold"
-                      : "border-transparent text-text-secondary hover:text-primary"
-                  }`
-                }
-              >
-                {filter.name}
-              </NavLink>
-            ))}
-          </nav>
-          <article className="overflow-x-scroll">
-            <table className="mt-4 border-t-3 border-t-primary  w-full ">
-              <thead className="text-left">
-                <tr>
-                  <th>Libro</th>
-                  <th>Signatura</th>
-                  <th>Usuario</th>
-                  <th>Vence</th>
-                  <th>Estado</th>
-                </tr>
-              </thead>
+            <FiltersNav filters={filters} />
+            <LoanTable />
+          </section>
 
-              <tbody>
-                {loans?.map((loan) => {
-                  const loanState = getLoanState(loan.days_remaining);
-
-                  const date = new Date(loan.due_date);
-
-                  const formattedDate = date.toLocaleDateString("es-ES", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                  });
-
-                  const color = getStatusColor(loan.effective_status);
-
-                  return (
-                    <tr key={loan.loan_id} className="border-b border-b-border">
-                      <td className="py-3 pr-3 align-middle overflow-y-hidden">
-                        <div className="flex items-center gap-2">
-                          <i
-                            className={`w-2 h-18 shrink-0 rounded-xs ${getBorderColor()}`}
-                          />
-
-                          <div className="flex flex-col">
-                            <span className="font-bold">{loan.book_title}</span>
-                            <span className="text-[13px] font-semibold text-text-secondary">
-                              {loan.authors}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-
-                      <td>
-                        <p className="border-2 border-primary text-center rounded-sm">
-                          {loan.signature}
-                        </p>
-                      </td>
-
-                      <td>{loan.customer_name}</td>
-                      <td>{formattedDate}</td>
-                      <td className={`${color} font-extrabold`}>{loanState}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </article>
-        </section>
-
-        <section className="w-full mt-12">
-          <h2>Más prestados este mes</h2>
-          <section>
-            {maxLoans?.map((loan, indice) => {
-              return (
-                <LoanStatBar
-                  key={indice}
-                  loan={loan}
-                  maxLoans={maxLoans[0].total_loans}
-                />
-              );
-            })}
+          <section className="mt-12 lg:mt-0 flex-1 min-w-62 max-w-full">
+            <h2>Más prestados este mes</h2>
+            <LoanStats />
           </section>
         </section>
       </main>
