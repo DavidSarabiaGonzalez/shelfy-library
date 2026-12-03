@@ -34,31 +34,32 @@ export default function SideBar() {
 
         <nav className="flex flex-row md:flex-col w-full h-full max-h-full gap-1">
           <NavigationLink
-            to="/"
+            to="/dashboard"
+            
             icon={<HomeIcon className="size-5" />}
             text="Resumen"
           />
 
           <NavigationLink
-            to="/books"
+            to="/dashboard/books"
             icon={<OpenBookIcon className="size-5" />}
             text="Libros"
           />
 
           <NavigationLink
-            to="/loans"
+            to="/dashboard/loans"
             icon={<LoanIcon className="size-5" />}
             text="Prestamos"
           />
 
           <NavigationLink
-            to="/authors"
+            to="/dashboard/authors"
             icon={<UserIcon className="size-5" />}
             text="Usuarios"
           />
 
           <NavigationLink
-            to="/users"
+            to="/dashboard/users"
             icon={<UsersIcon className="size-5" />}
             text="Informes"
           />
