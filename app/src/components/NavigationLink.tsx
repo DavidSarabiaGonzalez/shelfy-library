@@ -11,6 +11,7 @@ export const NavigationLink = ({ to, icon, text }: NavigationLinkProps) => {
   return (
     <NavLink
       to={to}
+      end
       className={({ isActive }) =>
         `
           flex flex-col items-center justify-center
